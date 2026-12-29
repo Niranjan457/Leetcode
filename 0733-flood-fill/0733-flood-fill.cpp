@@ -1,35 +1,38 @@
 class Solution {
-     private:
-     void dfs(int r, int c , vector<vector<int>>&ans,vector<vector<int>>&image,int initial_color,int color,int*delr,int*delc)
-     {       int n = image.size();
+public:
+
+     int delr[4]={-1,0,1,0};
+        int delc[4]={0,-1,0,1};
+    void dfs(int r,int c,int initial_color,int newcolor,vector<vector<int>>&image,vector<vector<int>>&ans)
+    {
+             int n = image.size();
              int m = image[0].size();
-               ans[r][c]=color;
+             ans[r][c]=newcolor;
 
-              //travers all the neighbours
-
-              for(int i=0;i<4;i++)
-              {
+             for(int i=0;i<4;i++)
+             {
                 int neighr=r+delr[i];
                 int neighc=c+delc[i];
-                if(neighr>=0 && neighr<n && neighc>=0 && neighc<m && image[neighr][neighc]==initial_color && ans[neighr][neighc]!=color)
+                if(neighr>=0 && neighr<n && neighc>=0 && neighc<m && image[neighr][neighc]==initial_color &&
+                 ans[neighr][neighc]!=newcolor )
                 {
-                    dfs(neighr,neighc,ans,image,initial_color,color,delr,delc);
+                    dfs(neighr,neighc,initial_color,newcolor,image,ans);
                 }
-              }
+             }
 
 
-     }
-public:
+    }
     vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
 
-        int initial_color=image[sr][sc];
-        vector<vector<int>>ans=image;
+        vector<vector<int>>ans= image;
+       
+        int initialcolor=image[sr][sc];
+        if(initialcolor==color)
+          return ans;
 
-           int delr[]={-1,1,0,0};
-           int delc[]={0,0,-1,1};
-        dfs(sr,sc,ans,image,initial_color,color,delr,delc);
+        dfs(sr,sc,initialcolor,color,image,ans);
         return ans;
+
+        
     }
-    //tc : O(n*m) *4 
-    //sc: O(n*m)+O(n*m)
 };
